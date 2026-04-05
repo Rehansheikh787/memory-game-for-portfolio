@@ -15,6 +15,13 @@
             --success-color: #4caf50;
         }
 
+        body.dark-mode {
+            --background-color: #121212;
+            --card-back: #1565c0;
+            --card-front: #1e1e1e;
+            --text-color: #ffffff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -93,6 +100,21 @@
 
         button.active {
             background-color: #0d47a1;
+        }
+
+        .theme-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            background: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-btn:hover {
+            background-color: #1565c0;
         }
 
         /* Game grid styles with responsive layout */
@@ -234,6 +256,9 @@
                 <h2>Rating</h2>
                 <p class="stat-value rating" aria-live="polite">★★★</p>
             </div>
+            <div class="stat">
+                <button id="theme-toggle" class="theme-btn">🌙 Dark Mode</button>
+            </div>
         </div>
 
         <!-- Grid size selector -->
@@ -286,7 +311,8 @@
             modal: document.querySelector('.modal'),
             finalStats: document.querySelector('.final-stats'),
             gridButtons: document.querySelectorAll('.grid-btn'),
-            scoresList: document.querySelector('.scores-list')
+            scoresList: document.querySelector('.scores-list'),
+            themeToggle: document.getElementById('theme-toggle')
         };
 
         // Card symbols (emojis) for both grid sizes
@@ -427,6 +453,25 @@
                 '<p>No scores yet. Start playing to set some records!</p>';
         }
 
+        // Toggle between light and dark mode
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.classList.toggle('dark-mode');
+            elements.themeToggle.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+            localStorage.setItem('memoryGameTheme', isDark ? 'dark' : 'light');
+        }
+
+        // Load saved theme preference
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('memoryGameTheme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                elements.themeToggle.textContent = '☀️ Light Mode';
+            } else {
+                elements.themeToggle.textContent = '🌙 Dark Mode';
+            }
+        }
+
         // Handle card flip logic
         function flipCard(card) {
             if (!gameState.canFlip || card.classList.contains('matched') || 
@@ -498,7 +543,10 @@
             });
         });
 
+        elements.themeToggle.addEventListener('click', toggleTheme);
+
         // Initialize game
+        loadTheme();
         updateScoresList();
         initializeGrid();
     </script>
