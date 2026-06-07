@@ -1,3 +1,6 @@
 .DS_Store
 node_modules/
-*.log
+*.logvenv/
+venv
+
+streamlit.log
